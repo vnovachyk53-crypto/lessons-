@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Тест кольору фокусу</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      color: #fff;
+      background-color: #14532d; 
+      transition: background-color 0.15s ease;
+    }
+    body.lost {
+      background-color: #991b1b;
+    }
+    h1 { font-size: 2.2rem; margin: 0 0 10px; }
+    p { font-size: 1.2rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <h1 id="status">FOCUS: TRUE</h1>
+  <p id="sub">Вікно активне</p>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const subEl = document.getElementById('sub');
+
+    function setFocusState(isFocused) {
+      if (isFocused) {
+        document.body.classList.remove('lost');
+        statusEl.textContent = 'FOCUS: TRUE';
+        subEl.textContent = 'Вікно активне';
+      } else {
+        document.body.classList.add('lost');
+        statusEl.textContent = 'FOCUS: FALSE';
+        subEl.textContent = 'Фокус втрачено (сайт зафіксував вихід)';
+      }
+    }
+
+    window.addEventListener('blur', () => setFocusState(false));
+    window.addEventListener('focus', () => setFocusState(true));
+    document.addEventListener('visibilitychange', () => {
+      setFocusState(!document.hidden && document.hasFocus());
+    });
+  </script>
+</body>
+</html>
